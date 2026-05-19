@@ -29,6 +29,19 @@ How to add a new oEmbed to this repository.
    }
    ```
 
+4. Add `README.md` so the folder is self-documenting:
+
+   ```markdown
+   # <Title>
+
+   Embed URL: `https://adafruit.github.io/Adafruit_Learning_System_Embeds/<embed-name>/`
+   oEmbed JSON: `https://adafruit.github.io/Adafruit_Learning_System_Embeds/<embed-name>/oembed.json`
+
+   <One- or two-line description.>
+
+   Notes: any required hardware, non-default `allow` tokens (e.g. `serial`, `usb`), or external resources the embed depends on.
+   ```
+
 ## Requirements
 
 - All URLs use `https://`. `http://`, `javascript:`, and `data:` schemes are rejected by the consumer's sanitizer.
