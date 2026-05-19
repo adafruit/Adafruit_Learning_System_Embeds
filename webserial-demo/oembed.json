@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "type": "rich",
+  "provider_name": "Adafruit",
+  "provider_url": "https://adafruit.github.io/Adafruit_Learning_System_Embeds/",
+  "title": "Adafruit CLUE Web Serial Demo",
+  "html": "<iframe src=\"https://adafruit.github.io/Adafruit_Learning_System_Embeds/webserial-demo/\" style=\"display:block;width:100%;aspect-ratio:16/9;border:0;\" loading=\"lazy\" allow=\"serial\" title=\"Adafruit CLUE Web Serial Demo\"></iframe>",
+  "width": 1200,
+  "height": 675
+}

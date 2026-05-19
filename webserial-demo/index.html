@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>kit :: CLUE webserial × Firefox</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="dark"/>
+<meta name="description" content="Adafruit CLUE microcontroller demo, WebSerial console, branded with the official Firefox Kit illustrations. Read sensors, mood the kit, drive NeoPixel + speaker, all from your browser."/>
+<meta name="referrer" content="no-referrer"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'"/>
+<link rel="alternate"
+      type="application/json+oembed"
+      href="https://adafruit.github.io/Adafruit_Learning_System_Embeds/webserial-demo/oembed.json"
+      title="Adafruit CLUE Web Serial Demo">
+<link rel="icon" type="image/png" href="assets/kit-icon.png"/>
+<style>:root { --bg: #1c003a; --bg-2: #0c0418; --panel: rgba(28,0,58,.82); --panel-2: rgba(67,40,104,.55); --line: #3a1f6a; --line-2: #592acb; --ink: #fbf4ee; --ink-dim: #d4c1ee; --ink-mute: #a690c8; --orange: #ff7139; --orange-2: #e66000; --amber: #ffae00; --yellow: #ffd23a; --magenta: #ff2491; --plum: #6b1b9a; --green: #00e08f; --red: #ff6b85; --focus: #ffd23a; --display: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --serif: ui-serif,Georgia,"Times New Roman",serif; --body: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace; } * { box-sizing: border-box; } html, body { margin: 0; background: var(--bg-2); color: var(--ink); font-family: var(--body); min-height: 100vh; } body { background: radial-gradient(ellipse at top left, rgba(255,113,57,.18), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(255,36,145,.16), transparent 60%),
+      radial-gradient(ellipse at center, rgba(255,210,58,.05), transparent 60%),
+      var(--bg); background-attachment: fixed; } a { color: var(--yellow); } :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; } .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; } @media (prefers-reduced-motion: reduce){ *, *::before, *::after {  animation: none !important;  transition: none !important; } } .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--yellow); color: #0c0418; padding: 8px 12px; border-radius: 6px; font-weight: 700; text-decoration: none; z-index: 200; } .skip-link:focus { left: 8px; } /* ===== hero ===== */.hero { position: relative; padding: 48px 32px 24px; background: linear-gradient(180deg,rgba(255,113,57,.06),transparent 70%),
+      url("assets/kit-tail-trail.jpg") center/cover no-repeat; background-blend-mode: lighten, normal; border-bottom: 1px solid var(--line); overflow: hidden; } .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(12,4,24,.55) 0%,rgba(12,4,24,.85) 100%); } .hero > * { position: relative; z-index: 1; } .hero-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; } .wordmark { font-family: var(--serif); font-size: 46px; line-height: 1; font-weight: 800; margin: 0; letter-spacing: -.02em; background: linear-gradient(90deg,var(--orange) 0%,var(--magenta) 65%,var(--amber) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--orange); } .wordmark em { font-style: italic; color: var(--yellow); -webkit-text-fill-color: var(--yellow); } .tagline { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); margin-top: 6px; text-transform: uppercase; letter-spacing: 2px; } .hero .spacer { flex: 1; } .hero .pill { font-family: var(--mono); font-size: 11px; color: var(--yellow); border: 1px solid rgba(255,210,58,.4); padding: 6px 12px; border-radius: 99px; background: rgba(255,210,58,.08); display: inline-flex; align-items: center; gap: 8px; } .hero .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-mute); } .hero .pill.on .dot { background: var(--green); box-shadow: 0 0 10px var(--green); } .hero-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; } button.k { background: linear-gradient(180deg,var(--orange),var(--orange-2)); color: #1a0d36; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: var(--body); font-size: 14px; box-shadow: 0 4px 0 #aa3a00,0 0 24px rgba(255,113,57,.35); transition: transform .05s, box-shadow .05s; } button.k:active { transform: translateY(2px); box-shadow: 0 2px 0 #aa3a00; } button.k:disabled { background: var(--line); color: var(--ink-mute); box-shadow: none; cursor: not-allowed; } button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-2); padding: 11px 18px; border-radius: 10px; cursor: pointer; font-family: var(--body); font-weight: 600; font-size: 14px; } button.ghost:hover { border-color: var(--yellow); color: var(--yellow); } button.ghost:disabled { opacity: .4; cursor: not-allowed; } #noserial { display: none; margin: 0 32px 16px; padding: 14px 18px; border-radius: 10px; background: rgba(255,107,133,.12); border: 1px solid var(--red); color: var(--red); font-family: var(--mono); font-size: 13px; } /* ===== main grid ===== */main.grid { display: grid; grid-template-columns: 280px 1fr 320px; gap: 20px; align-items: start; padding: 24px 32px 36px; max-width: 1440px; margin: 0 auto; } @media (max-width: 1024px){ main.grid {  grid-template-columns: 1fr; } } section.card { background: linear-gradient(180deg,var(--panel),var(--panel-2)); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 4px 32px rgba(0,0,0,.4); backdrop-filter: blur(6px); } section.card h2 { font-family: var(--mono); font-size: 11px; margin: 0 0 14px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--ink-dim); font-weight: 600; } .row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.06); gap: 10px; } .row:last-child { border: none; } .row .lbl { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); } .row .val { font-family: var(--mono); font-size: 14px; color: var(--ink); } .pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font-family: var(--mono); font-size: 11px; background: var(--line); color: var(--ink); } .pill.on { background: var(--green); color: #0c0418; } .bar { position: relative; height: 8px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; margin-top: 4px; } .bar > div { position: absolute; top: 0; bottom: 0; left: 50%; background: linear-gradient(90deg,var(--orange),var(--magenta)); will-change: left,width; } /* 3d wireframe kit panel — runs at 60fps off lerped accel */.wire-wrap { position: relative; aspect-ratio: 1; border-radius: 12px; background: radial-gradient(ellipse at 50% 40%, #2a0a52 0%, #0c0418 80%); border: 1px solid var(--line); overflow: hidden; } .wire-wrap canvas { width: 100%; height: 100%; display: block; } .wire-axis { position: absolute; top: 10px; left: 12px; font-family: var(--mono); font-size: 10px; color: var(--yellow); letter-spacing: 2px; text-transform: uppercase; background: rgba(12,4,24,.45); padding: 3px 8px; border-radius: 99px; pointer-events: none; } .wire-cap { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); margin: 8px 0 0; letter-spacing: 1.5px; text-transform: uppercase; } /* ===== center stage ===== */.stage-wrap { position: relative; aspect-ratio: 1; background: radial-gradient(ellipse at center, #2a0a52 0%, #0c0418 80%); border-radius: 16px; border: 1px solid var(--line); overflow: hidden; } .stage-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: transform .25s ease-out; } .stage-art img { max-width: 88%; max-height: 88%; filter: drop-shadow(0 12px 32px rgba(255,113,57,.35)); user-select: none; -webkit-user-drag: none; } /* hidden preloaded mood images so swaps are instant (no decode latency) */.mood-preload { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; } .stage-label { position: absolute; top: 14px; left: 16px; font-family: var(--mono); font-size: 11px; color: var(--yellow); text-transform: uppercase; letter-spacing: 2px; background: rgba(12,4,24,.55); padding: 5px 10px; border-radius: 99px; backdrop-filter: blur(4px); } .stage-brand { position: absolute; bottom: 14px; right: 16px; display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 13px; color: var(--ink-dim); font-weight: 600; background: rgba(12,4,24,.55); padding: 5px 12px; border-radius: 99px; backdrop-filter: blur(4px); } .stage-brand img { width: 18px; height: 18px; border-radius: 4px; } .stage-caption { margin-top: 14px; font-family: var(--serif); font-size: 16px; color: var(--ink-dim); font-style: italic; line-height: 1.5; } /* ===== controls ===== */.face-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; } .face-btn { background: rgba(89,42,203,.08); border: 1px solid var(--line-2); color: var(--ink); padding: 8px; border-radius: 12px; cursor: pointer; font-family: var(--body); font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 10px; transition: border-color .12s, background .12s, transform .05s; min-height: 64px; } .face-btn:hover { border-color: var(--orange); } .face-btn:active { transform: translateY(1px); } .face-btn[aria-pressed="true"] { border-color: var(--orange); background: linear-gradient(135deg,rgba(255,113,57,.22),rgba(255,36,145,.10)); color: var(--yellow); } .face-btn img { width: 46px; height: 46px; border-radius: 8px; background: #1c003a; flex-shrink: 0; object-fit: cover; } input[type=color] { width: 100%; height: 42px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; cursor: pointer; padding: 2px; } input[type=number] { background: rgba(12,4,24,.6); border: 1px solid var(--line-2); color: var(--ink); border-radius: 8px; padding: 9px; font-family: var(--mono); width: 100%; min-height: 40px; } label { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 1.5px; display: block; margin: 16px 0 8px; } .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .controls button { width: 100%; } #log { background: rgba(6,8,15,.85); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); height: 140px; overflow: auto; white-space: pre-wrap; line-height: 1.5; } #log .in { color: var(--yellow); } #log .out { color: var(--orange); } #log .err { color: var(--red); } /* ===== pose gallery ===== */.gallery { padding: 36px 32px; border-top: 1px solid var(--line); background: linear-gradient(180deg,transparent,rgba(255,113,57,.04)); } .gallery h3 { font-family: var(--serif); font-size: 28px; margin: 0 0 6px; font-weight: 800; color: var(--ink); } .gallery h3 em { font-style: italic; color: var(--orange); } .gallery p.lead { font-family: var(--mono); font-size: 12px; color: var(--ink-dim); margin: 0 0 24px; text-transform: uppercase; letter-spacing: 2px; } .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 14px; } .gallery-card { background: rgba(28,0,58,.5); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; } .gallery-card img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: #1c003a; } .gallery-card .cap { padding: 10px 14px; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 1.5px; } .gallery-card .cap b { color: var(--orange); font-weight: 700; } /* ===== footer ===== */footer { padding: 24px 32px 36px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--ink-dim); text-align: center; } footer b { color: var(--orange); } footer .credit { margin-top: 8px; font-size: 10px; color: var(--ink-mute); }</style>
+</head>
+<body>
+
+<a href="#controls" class="skip-link">skip to controls</a>
+<div id="a11y-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" role="banner">
+  <div class="hero-row">
+    <img src="assets/kit-icon.png" alt="" width="56" height="56" style="border-radius:12px;border:2px solid rgba(255,255,255,.12)">
+    <div>
+      <h1 class="wordmark">kit <em>::</em> clue webserial</h1>
+      <div class="tagline">adafruit × firefox · build it all from firefox</div>
+    </div>
+    <span class="spacer"></span>
+    <span class="pill" id="status" role="status" aria-live="polite" aria-atomic="true">
+      <span class="dot" id="dot" aria-hidden="true"></span><span id="statusText">disconnected</span>
+    </span>
+  </div>
+  <div class="hero-actions">
+    <button class="k" id="btnConnect" type="button">connect clue</button>
+    <button class="ghost" id="btnDisconnect" type="button" disabled>disconnect</button>
+  </div>
+</header>
+
+<div id="noserial" role="alert">
+  WebSerial isn't available in this browser. Use <b>Firefox Nightly</b> (set <code>dom.serial.enabled</code> in <code>about:config</code>) or Chrome/Edge on desktop.
+</div>
+
+<!-- ===== MAIN GRID ===== -->
+<main class="grid">
+
+  <!-- LEFT: 3D wireframe kit + sensors -->
+  <section class="card" aria-labelledby="h-wire">
+    <h2 id="h-wire" style="margin:0 0 10px">live tilt · 3d</h2>
+    <div class="wire-wrap">
+      <canvas id="wire3d" width="480" height="480" aria-hidden="true"></canvas>
+      <span class="wire-axis" id="axisCap">x · y · z</span>
+    </div>
+    <p class="wire-cap" id="wireCap">pick up the CLUE — kit rotates in 3d</p>
+
+    <h2 id="h-sensors" style="margin-top:18px">sensors</h2>
+    <div class="row"><span class="lbl" id="lbl-t">temp</span><span class="val" id="vT" aria-labelledby="lbl-t" aria-live="off">—</span></div>
+    <div class="row"><span class="lbl" id="lbl-h">humidity</span><span class="val" id="vH" aria-labelledby="lbl-h" aria-live="off">—</span></div>
+    <div class="row"><span class="lbl" id="lbl-p">proximity</span><span class="val" id="vP" aria-labelledby="lbl-p" aria-live="off">—</span></div>
+    <div class="row"><span class="lbl" id="lbl-l">light (c)</span><span class="val" id="vL" aria-labelledby="lbl-l" aria-live="off">—</span></div>
+    <div class="row"><span class="lbl" id="lbl-ba">button a</span><span class="pill" id="vBA" aria-labelledby="lbl-ba">off</span></div>
+    <div class="row"><span class="lbl" id="lbl-bb">button b</span><span class="pill" id="vBB" aria-labelledby="lbl-bb">off</span></div>
+    <div style="margin-top:14px" role="group" aria-label="Accelerometer">
+      <div class="lbl">accel x</div>
+      <div class="bar" role="progressbar" aria-label="Accelerometer X" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" id="pX"><div id="bX"></div></div>
+      <div class="lbl" style="margin-top:8px">accel y</div>
+      <div class="bar" role="progressbar" aria-label="Accelerometer Y" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" id="pY"><div id="bY"></div></div>
+      <div class="lbl" style="margin-top:8px">accel z</div>
+      <div class="bar" role="progressbar" aria-label="Accelerometer Z" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" id="pZ"><div id="bZ"></div></div>
+    </div>
+    <div class="row" style="margin-top:12px"><span class="lbl" id="lbl-r">rate</span><span class="val" id="vRate" aria-labelledby="lbl-r">— hz</span></div>
+  </section>
+
+  <!-- CENTER: kit stage with real art -->
+  <section class="card" aria-labelledby="h-stage">
+    <h2 id="h-stage">kit</h2>
+    <div class="stage-wrap">
+      <span class="stage-label">live mirror</span>
+      <div class="stage-art" id="stageArt">
+        <img id="kitImg" src="assets/preview-kit_idle.png" alt="Kit the Firefox mascot, idle pose" width="480" height="480" decoding="sync" fetchpriority="high">
+      </div>
+      <!-- preload all mood images so swaps are instant -->
+      <img class="mood-preload" src="assets/preview-kit_happy.png" alt="" aria-hidden="true">
+      <img class="mood-preload" src="assets/preview-kit_surprised.png" alt="" aria-hidden="true">
+      <img class="mood-preload" src="assets/preview-kit_sleepy.png" alt="" aria-hidden="true">
+      <span class="stage-brand"><img src="assets/kit-icon.png" alt="">firefox</span>
+    </div>
+    <p class="stage-caption" id="caption">kit is idle. shake the CLUE or pick a mood &rarr;</p>
+  </section>
+
+  <!-- RIGHT: controls -->
+  <section class="card" id="controls" aria-labelledby="h-face">
+    <h2 id="h-face">mood</h2>
+    <div class="face-grid" id="faces" role="group" aria-label="Kit mood">
+      <button class="face-btn" type="button" data-mood="idle" aria-pressed="true">
+        <img src="assets/preview-kit_idle.png" alt="">idle
+      </button>
+      <button class="face-btn" type="button" data-mood="happy" aria-pressed="false">
+        <img src="assets/preview-kit_happy.png" alt="">happy
+      </button>
+      <button class="face-btn" type="button" data-mood="surprised" aria-pressed="false">
+        <img src="assets/preview-kit_surprised.png" alt="">surprised
+      </button>
+      <button class="face-btn" type="button" data-mood="sleepy" aria-pressed="false">
+        <img src="assets/preview-kit_sleepy.png" alt="">sleepy
+      </button>
+    </div>
+
+    <label for="pixColor">neopixel</label>
+    <input type="color" id="pixColor" value="#ff7139" aria-describedby="pix-help"/>
+    <span id="pix-help" class="sr-only">Pick a color, then press send to push it to the on-board NeoPixel.</span>
+    <div class="controls" style="margin-top:8px">
+      <button class="ghost" id="pixOff" type="button">off</button>
+      <button class="k" id="pixSend" type="button">send</button>
+    </div>
+
+    <label id="lbl-tone">tone (hz / ms)</label>
+    <div role="group" aria-labelledby="lbl-tone" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+      <input type="number" id="toneHz" value="440" min="50" max="20000" step="1" aria-label="Tone frequency in Hertz"/>
+      <input type="number" id="toneMs" value="200" min="10" max="5000" step="10" aria-label="Tone duration in milliseconds"/>
+      <button class="k" id="toneSend" type="button">beep</button>
+    </div>
+    <div class="controls" role="group" aria-label="Musical note shortcuts" style="margin-top:8px">
+      <button class="ghost" type="button" data-hz="262" aria-label="Play C4, 262 Hertz">do</button>
+      <button class="ghost" type="button" data-hz="330" aria-label="Play E4, 330 Hertz">mi</button>
+      <button class="ghost" type="button" data-hz="392" aria-label="Play G4, 392 Hertz">so</button>
+      <button class="ghost" type="button" data-hz="523" aria-label="Play C5, 523 Hertz">do up</button>
+    </div>
+
+    <h2 style="margin-top:20px" id="h-log">console</h2>
+    <div id="log" role="log" aria-labelledby="h-log" aria-live="off" tabindex="0"></div>
+  </section>
+</main>
+
+<!-- ===== POSE GALLERY ===== -->
+<section class="gallery" aria-labelledby="h-gallery">
+  <h3 id="h-gallery">meet <em>kit</em></h3>
+  
+  <div class="gallery-grid">
+    <figure class="gallery-card"><img src="assets/preview-kit_idle.png" alt="Kit standing on a small rock, alert">
+      <figcaption class="cap"><b>idle</b> — alert &amp; ready</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/preview-kit_happy.png" alt="Two kits forming a heart with their tails">
+      <figcaption class="cap"><b>happy</b> — heart-tail hug</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/preview-kit_surprised.png" alt="Kit with sparkles">
+      <figcaption class="cap"><b>surprised</b> — sparkly</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/preview-kit_sleepy.png" alt="Kit meditating on clouds">
+      <figcaption class="cap"><b>sleepy</b> — meditating</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/kit-jumping.jpg" alt="Kit jumping with flame tail trailing behind">
+      <figcaption class="cap">jumping</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/kit-running.jpg" alt="Kit running with flowing tail">
+      <figcaption class="cap">running</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/kit-search-bar.jpg" alt="Kit perched on a search bar">
+      <figcaption class="cap">searching</figcaption></figure>
+    <figure class="gallery-card"><img src="assets/kit-peeking.jpg" alt="Kit peeking out from behind a box">
+      <figcaption class="cap">peeking</figcaption></figure>
+  </div>
+</section>
+
+<footer>
+  open hardware &times; open web &middot; adafruit <b>CLUE</b> nRF52840 &middot; webserial @ 115200 baud &middot; <b>firefox</b>&nbsp;
+</footer>
+
+<script>
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const toInt = (v, def) => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : def; };
+
+const log = (txt, cls) => {
+  const el = $('log');
+  const div = document.createElement('div');
+  if (cls) div.className = cls;
+  div.textContent = String(txt).slice(0, 500);
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+  while (el.childNodes.length > 200) el.removeChild(el.firstChild);
+};
+
+let _lastAnnounce = '';
+const announce = (msg) => {
+  if (msg === _lastAnnounce) return;
+  _lastAnnounce = msg;
+  const el = $('a11y-status');
+  if (el) el.textContent = msg;
+};
+
+const setStatus = (label, on) => {
+  $('statusText').textContent = label;
+  $('status').classList.toggle('on', !!on);
+  announce('CLUE ' + label);
+};
+
+const MOODS = ['idle','happy','surprised','sleepy'];
+const CAPTIONS = {
+  idle: 'kit is alert. tap a mood, shake the CLUE, or press a button to interact.',
+  happy: 'kit found a friend. heart-tail hugs over webserial.',
+  surprised: 'kit saw something sparkly. accelerometer says you moved.',
+  sleepy: 'kit is meditating. quiet sensors, slow breath.',
+};
+
+let port = null, reader = null, writer = null;
+let connected = false;
+let latest = null;
+let lastRateT = 0, frames = 0, rate = 0;
+let currentMood = 'idle';
+
+if (!('serial' in navigator)) {
+  $('noserial').style.display = 'block';
+  $('btnConnect').disabled = true;
+}
+
+const sendCmd = async (obj) => {
+  if (!writer) return;
+  try {
+    const line = JSON.stringify(obj) + '\n';
+    await writer.write(new TextEncoder().encode(line));
+    log('> ' + line.trim(), 'out');
+  } catch (e) {
+    log('write error: ' + (e && e.message ? e.message : 'unknown'), 'err');
+  }
+};
+
+$('btnConnect').addEventListener('click', async () => {
+  if (!('serial' in navigator)) { $('noserial').style.display = 'block'; return; }
+  try {
+    port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x239A }] });
+    await port.open({ baudRate: 115200 });
+    try {
+      writer = port.writable.getWriter();
+      reader = port.readable.getReader();
+    } catch (lockErr) {
+      log('stream lock error: ' + (lockErr && lockErr.message ? lockErr.message : 'unknown'), 'err');
+      await disconnect(); return;
+    }
+    connected = true;
+    $('btnConnect').disabled = true;
+    $('btnDisconnect').disabled = false;
+    setStatus('connected', true);
+    log('-- connected --', 'in');
+    readLoop();
+    setTimeout(() => sendCmd({ cmd: 'hello' }), 300);
+  } catch (e) {
+    log('connect error: ' + (e && e.message ? e.message : 'unknown'), 'err');
+    await disconnect();
+  }
+});
+
+$('btnDisconnect').addEventListener('click', () => disconnect());
+
+const disconnect = async () => {
+  try {
+    connected = false;
+    if (reader) { try { await reader.cancel(); } catch(_){} try { reader.releaseLock(); } catch(_){} reader = null; }
+    if (writer) { try { writer.releaseLock(); } catch(_){} writer = null; }
+    if (port)   { try { await port.close(); } catch(_){} port = null; }
+  } catch(_) {}
+  $('btnConnect').disabled = !('serial' in navigator);
+  $('btnDisconnect').disabled = true;
+  setStatus('disconnected', false);
+  log('-- disconnected --');
+};
+
+window.addEventListener('pagehide', () => { disconnect(); });
+window.addEventListener('beforeunload', () => { disconnect(); });
+
+const readLoop = async () => {
+  let buf = '';
+  const dec = new TextDecoder();
+  while (connected) {
+    try {
+      const { value, done } = await reader.read();
+      if (done) break;
+      if (value) buf += dec.decode(value);
+      if (buf.length > 64*1024) buf = buf.slice(-32*1024);
+      let idx;
+      while ((idx = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, idx).replace(/\r/g, '').trim();
+        buf = buf.slice(idx + 1);
+        if (line) handleLine(line);
+      }
+    } catch (e) {
+      log('read error: ' + (e && e.message ? e.message : 'unknown'), 'err');
+      disconnect();
+      break;
+    }
+  }
+};
+
+const handleLine = (line) => {
+  if (line.length > 2048) return;
+  if (line[0] === '@') {
+    let o;
+    try { o = JSON.parse(line.slice(1)); } catch(_) { return; }
+    if (!o || typeof o !== 'object') return;
+    if (o.hello) { log('< kit says hi', 'in'); return; }
+    latest = o;
+    updateUI(o);
+    frames++;
+  } else {
+    log('< ' + line, 'in');
+  }
+};
+
+const updateUI = (o) => {
+  if (typeof o.tmp === 'number') $('vT').textContent = o.tmp.toFixed(1) + ' °c';
+  if (typeof o.hum === 'number') $('vH').textContent = o.hum.toFixed(1) + ' %';
+  if (typeof o.prox === 'number') $('vP').textContent = String(o.prox);
+  if (Array.isArray(o.light) && o.light.length >= 4 && typeof o.light[3] === 'number')
+    $('vL').textContent = String(o.light[3]);
+  if (Array.isArray(o.btn) && o.btn.length >= 2) {
+    const a = !!o.btn[0], b = !!o.btn[1];
+    const wasA = $('vBA').classList.contains('on');
+    const wasB = $('vBB').classList.contains('on');
+    $('vBA').textContent = a ? 'pressed' : 'off';
+    $('vBA').className = 'pill' + (a ? ' on' : '');
+    $('vBB').textContent = b ? 'pressed' : 'off';
+    $('vBB').className = 'pill' + (b ? ' on' : '');
+    if (a && !wasA) announce('Button A pressed');
+    if (b && !wasB) announce('Button B pressed');
+  }
+  if (Array.isArray(o.acc) && o.acc.length >= 3) {
+    const safe = (v) => Number.isFinite(+v) ? +v : 0;
+    // accept incoming accel; rAF loop will lerp toward it at 60fps
+    accelTarget.x = safe(o.acc[0]);
+    accelTarget.y = safe(o.acc[1]);
+    accelTarget.z = safe(o.acc[2]);
+  }
+  if (typeof o.mood === 'string' && MOODS.includes(o.mood) && o.mood !== currentMood)
+    setActiveFace(o.mood);
+
+  const now = performance.now();
+  if (lastRateT === 0) lastRateT = now;
+  if (now - lastRateT >= 1000) {
+    rate = frames / ((now - lastRateT)/1000);
+    $('vRate').textContent = rate.toFixed(1) + ' hz';
+    frames = 0; lastRateT = now;
+  }
+};
+
+const setActiveFace = (m) => {
+  if (!MOODS.includes(m)) return;
+  currentMood = m;
+  document.querySelectorAll('.face-btn').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.mood === m));
+  });
+  // instant swap. images are preloaded above so decode is already cached.
+  const img = $('kitImg');
+  img.src = 'assets/preview-kit_' + m + '.png';
+  img.alt = 'Kit the Firefox mascot, ' + m + ' pose';
+  $('caption').textContent = CAPTIONS[m] || '';
+  announce('Kit mood: ' + m);
+};
+
+document.querySelectorAll('.face-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    const m = b.dataset.mood;
+    if (!MOODS.includes(m)) return;
+    setActiveFace(m);
+    sendCmd({ cmd: 'face', mood: m });
+  });
+});
+
+const hex2rgb = (h) => {
+  if (!/^#[0-9a-fA-F]{6}$/.test(h)) return [0,0,0];
+  const n = parseInt(h.slice(1), 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+};
+$('pixSend').addEventListener('click', () => {
+  sendCmd({ cmd: 'pixel', rgb: hex2rgb($('pixColor').value) });
+});
+$('pixOff').addEventListener('click', () => sendCmd({ cmd: 'clear' }));
+$('toneSend').addEventListener('click', () => {
+  const hz = clamp(toInt($('toneHz').value, 440), 50, 20000);
+  const ms = clamp(toInt($('toneMs').value, 200), 10, 5000);
+  $('toneHz').value = hz; $('toneMs').value = ms;
+  sendCmd({ cmd: 'tone', hz, ms });
+});
+document.querySelectorAll('button[data-hz]').forEach(b => {
+  b.addEventListener('click', () => {
+    const hz = clamp(toInt(b.dataset.hz, 440), 50, 20000);
+    sendCmd({ cmd: 'tone', hz, ms: 250 });
+  });
+});
+
+// ============================================================
+// 60 fps animation loop + 3D wireframe kit
+// Decouples visuals from the 20 Hz serial cadence.
+// All math is hand-rolled — no three.js, no remote deps.
+// ============================================================
+const accelTarget = { x: 0, y: 0, z: 0 };
+const accelLerp   = { x: 0, y: 0, z: 9.8 }; // start at "flat on table"
+const LERP = 0.18;
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const stageArtEl = $('stageArt');
+const wireCap    = $('wireCap');
+const axisCap    = $('axisCap');
+const barEls = {
+  X: { bar:$('bX'), prog:$('pX') },
+  Y: { bar:$('bY'), prog:$('pY') },
+  Z: { bar:$('bZ'), prog:$('pZ') },
+};
+
+const setBar = (el, prog, v) => {
+  const p = clamp(v/10, -1, 1);
+  if (p >= 0) { el.style.left = '50%'; el.style.width = (p*50) + '%'; }
+  else        { el.style.left = (50+p*50) + '%'; el.style.width = (-p*50) + '%'; }
+  prog.setAttribute('aria-valuenow', v.toFixed(2));
+};
+
+// ----- 3D fox mesh (low-poly wireframe) -----
+// coords: +x right, +y up, +z forward (toward camera)
+const V = [];
+const E = [];
+const v = (x,y,z) => { V.push([x,y,z]); return V.length-1; };
+const e = (a,b,w) => E.push([a,b,w||1.6]);
+
+// head — octahedron
+const H_T = v( 0,  .55,  0);
+const H_B = v( 0,  .05,  0);
+const H_R = v( .27, .30,  0);
+const H_L = v(-.27, .30,  0);
+const H_F = v( 0,  .30, .30);
+const H_K = v( 0,  .30,-.30);
+for (const [a,b] of [[H_T,H_R],[H_T,H_L],[H_T,H_F],[H_T,H_K],
+                     [H_B,H_R],[H_B,H_L],[H_B,H_F],[H_B,H_K],
+                     [H_R,H_F],[H_F,H_L],[H_L,H_K],[H_K,H_R]]) e(a,b,1.7);
+
+// ears (triangular caps)
+const EL0 = v(-.20, .50, .04);
+const EL1 = v(-.18, .50,-.08);
+const EL2 = v(-.24, .82,-.02);
+e(EL0,EL2); e(EL1,EL2); e(EL0,EL1);
+const ER0 = v( .20, .50, .04);
+const ER1 = v( .18, .50,-.08);
+const ER2 = v( .24, .82,-.02);
+e(ER0,ER2); e(ER1,ER2); e(ER0,ER1);
+
+// snout (small pyramid forward of head)
+const S_L = v(-.08, .22, .32);
+const S_R = v( .08, .22, .32);
+const S_D = v( 0,   .15, .34);
+const S_T = v( 0,   .20, .46);
+e(S_L,S_R); e(S_L,S_D); e(S_R,S_D);
+e(S_L,S_T); e(S_R,S_T); e(S_D,S_T);
+e(S_L,H_F,1.2); e(S_R,H_F,1.2); e(S_D,H_B,1.0);
+
+// body — elongated octahedron stretched along -z
+const B_T = v( 0,  .22, -.40);
+const B_B = v( 0, -.22, -.40);
+const B_R = v( .24, 0,  -.40);
+const B_L = v(-.24, 0,  -.40);
+const B_F = v( 0,   0,  -.05);
+const B_K = v( 0,   0,  -.78);
+for (const [a,b] of [[B_T,B_R],[B_T,B_L],[B_T,B_F],[B_T,B_K],
+                     [B_B,B_R],[B_B,B_L],[B_B,B_F],[B_B,B_K],
+                     [B_R,B_F],[B_F,B_L],[B_L,B_K],[B_K,B_R]]) e(a,b,1.6);
+// neck link to head
+e(H_B,B_F,1.5);
+
+// tail — chain of 4 points curving up
+const T0 = v( 0,    .05, -.78);
+const T1 = v( .08,  .30,-1.00);
+const T2 = v(-.04,  .58,-1.10);
+const T3 = v(-.16,  .78,-1.00);
+e(B_K,T0,1.8); e(T0,T1,1.8); e(T1,T2,1.8); e(T2,T3,1.8);
+
+// 4 legs (line each)
+const legs = [
+  [ .13, -.20, -.10], [ .13, -.45, -.10],   // FR
+  [-.13, -.20, -.10], [-.13, -.45, -.10],   // FL
+  [ .13, -.20, -.62], [ .13, -.45, -.62],   // BR
+  [-.13, -.20, -.62], [-.13, -.45, -.62],   // BL
+];
+for (let i=0; i<legs.length; i+=2) {
+  const a = v(...legs[i]);
+  const b = v(...legs[i+1]);
+  e(a,b,1.5);
+}
+
+// eyes — small dots, rendered separately (not as edges)
+const EYE_L = [-.10, .33, .22];
+const EYE_R = [ .10, .33, .22];
+
+// canvas + DPR
+const canvas = $('wire3d');
+const ctx3d = canvas.getContext('2d');
+function fitCanvas(){
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width  = Math.max(2, Math.floor(rect.width  * dpr));
+  canvas.height = Math.max(2, Math.floor(rect.height * dpr));
+  ctx3d.setTransform(dpr,0,0,dpr,0,0);
+}
+fitCanvas();
+window.addEventListener('resize', fitCanvas);
+
+// auto-yaw so the fox slowly turns even when the board is flat
+let yawAuto = 0;
+
+// project 3D point with rotation matrix and perspective
+function project(pt, rx, ry, rz, w, h, scale) {
+  let [x,y,z] = pt;
+  // rotate around Y (yaw)
+  let cy = Math.cos(ry), sy = Math.sin(ry);
+  let x1 =  x*cy + z*sy;
+  let z1 = -x*sy + z*cy;
+  // rotate around X (pitch)
+  let cx = Math.cos(rx), sx = Math.sin(rx);
+  let y2 = y*cx - z1*sx;
+  let z2 = y*sx + z1*cx;
+  // rotate around Z (roll)
+  let cz = Math.cos(rz), sz = Math.sin(rz);
+  let x3 = x1*cz - y2*sz;
+  let y3 = x1*sz + y2*cz;
+  // perspective: camera at z = +CAM, looking toward -z
+  const CAM = 2.6;
+  const denom = (CAM - z2);
+  const f = (CAM * 1.0) / denom;
+  return [
+    w/2 + x3 * scale * f,
+    h/2 - y3 * scale * f,
+    z2,         // depth for shading
+    f,          // perspective factor (for line width)
+  ];
+}
+
+// pleasing firefox-flame palette interpolation by depth
+function depthColor(z, alpha) {
+  // z in roughly [-1.2, 1.0]; map to t [0..1]
+  const t = clamp((z + 1.2) / 2.2, 0, 1);
+  // pink-magenta (far) -> orange (mid) -> yellow (near)
+  let r, g, b;
+  if (t < 0.5) {
+    const u = t / 0.5;
+    r = 255 * (1-u) + 255*u; // 255
+    g = 36  * (1-u) + 113*u;
+    b = 145 * (1-u) +  57*u;
+  } else {
+    const u = (t - 0.5) / 0.5;
+    r = 255;
+    g = 113 * (1-u) + 210*u;
+    b =  57 * (1-u) +  58*u;
+  }
+  return 'rgba(' + (r|0) + ',' + (g|0) + ',' + (b|0) + ',' + alpha + ')';
+}
+
+// scratch projected-vertex array, reused each frame
+const PV = new Array(V.length);
+
+const renderWire = (ax, ay, az) => {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  ctx3d.clearRect(0, 0, W, H);
+
+  // soft glow grid
+  ctx3d.strokeStyle = 'rgba(67,40,104,.35)';
+  ctx3d.lineWidth = 1;
+  ctx3d.beginPath();
+  ctx3d.arc(W/2, H/2, Math.min(W,H)*0.42, 0, Math.PI*2);
+  ctx3d.stroke();
+  ctx3d.strokeStyle = 'rgba(67,40,104,.20)';
+  ctx3d.beginPath(); ctx3d.moveTo(0,H/2); ctx3d.lineTo(W,H/2); ctx3d.stroke();
+  ctx3d.beginPath(); ctx3d.moveTo(W/2,0); ctx3d.lineTo(W/2,H); ctx3d.stroke();
+
+  // tilt → rotation. gravity vector tells us roll + pitch directly.
+  // accel components are in m/s^2; ~9.8 when stationary on a face.
+  // atan2 keeps us stable through full tilts.
+  const pitch = Math.atan2(ay, az);          // around X
+  const roll  = Math.atan2(-ax, az);         // around Z
+  yawAuto += reducedMotion ? 0 : 0.006;
+  const yaw   = yawAuto;
+
+  const scale = Math.min(W, H) * 0.36;
+
+  // project all vertices
+  for (let i = 0; i < V.length; i++) {
+    PV[i] = project(V[i], pitch, yaw, roll, W, H, scale);
+  }
+  // project eyes too
+  const eyeL = project(EYE_L, pitch, yaw, roll, W, H, scale);
+  const eyeR = project(EYE_R, pitch, yaw, roll, W, H, scale);
+
+  // draw edges, sorted back-to-front for depth
+  const sorted = E.map((edge, i) => {
+    const a = PV[edge[0]], b = PV[edge[1]];
+    return { i, z:(a[2]+b[2])*0.5 };
+  }).sort((u,w) => u.z - w.z);
+
+  for (const s of sorted) {
+    const [ia, ib, lw] = E[s.i];
+    const a = PV[ia], b = PV[ib];
+    const z = (a[2]+b[2])*0.5;
+    const alpha = clamp(0.35 + (z+1.2)/2.6, 0.35, 1.0);
+    ctx3d.strokeStyle = depthColor(z, alpha);
+    ctx3d.lineWidth = (lw||1.5) * clamp((a[3]+b[3])*0.5, 0.6, 1.6);
+    ctx3d.beginPath();
+    ctx3d.moveTo(a[0], a[1]);
+    ctx3d.lineTo(b[0], b[1]);
+    ctx3d.stroke();
+  }
+
+  // eyes — bright yellow dots, size scaled by perspective
+  for (const eye of [eyeL, eyeR]) {
+    if (eye[2] < -0.4) continue; // hide eyes when facing away
+    const r = 3 * clamp(eye[3], 0.5, 1.4);
+    ctx3d.fillStyle = '#ffd23a';
+    ctx3d.beginPath();
+    ctx3d.arc(eye[0], eye[1], r, 0, Math.PI*2);
+    ctx3d.fill();
+  }
+
+  // gravity vector ghost line from center to tilt point
+  const gx = W/2 + clamp(ax, -9.8, 9.8) * (W*0.04);
+  const gy = H/2 + clamp(ay, -9.8, 9.8) * (H*0.04);
+  ctx3d.strokeStyle = 'rgba(255,210,58,.35)';
+  ctx3d.lineWidth = 1.2;
+  ctx3d.beginPath();
+  ctx3d.moveTo(W/2, H/2);
+  ctx3d.lineTo(gx, gy);
+  ctx3d.stroke();
+  ctx3d.fillStyle = '#ffd23a';
+  ctx3d.beginPath();
+  ctx3d.arc(gx, gy, 2.5, 0, Math.PI*2);
+  ctx3d.fill();
+};
+
+let _rateLastCap = 0;
+const tick = () => {
+  // lerp accel toward target
+  accelLerp.x += (accelTarget.x - accelLerp.x) * LERP;
+  accelLerp.y += (accelTarget.y - accelLerp.y) * LERP;
+  accelLerp.z += (accelTarget.z - accelLerp.z) * LERP;
+  const x = accelLerp.x, y = accelLerp.y, z = accelLerp.z;
+
+  setBar(barEls.X.bar, barEls.X.prog, x);
+  setBar(barEls.Y.bar, barEls.Y.prog, y);
+  setBar(barEls.Z.bar, barEls.Z.prog, z);
+
+  if (stageArtEl)
+    stageArtEl.style.transform =
+      'translate3d(' + clamp(x*2,-14,14) + 'px,' + clamp(y*2,-10,10) + 'px,0)';
+
+  renderWire(x, y, z);
+
+  if (wireCap) {
+    const now = performance.now();
+    if (now - _rateLastCap > 100) {
+      _rateLastCap = now;
+      wireCap.textContent =
+        'x ' + x.toFixed(2) + '  y ' + y.toFixed(2) + '  z ' + z.toFixed(2);
+      if (axisCap) {
+        const pitchDeg = (Math.atan2(y, z) * 180/Math.PI) | 0;
+        const rollDeg  = (Math.atan2(-x, z) * 180/Math.PI) | 0;
+        axisCap.textContent = 'roll ' + rollDeg + '°  pitch ' + pitchDeg + '°';
+      }
+    }
+  }
+  requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+
+log('ready. press connect clue.');
+</script>
+</body>
+</html>
