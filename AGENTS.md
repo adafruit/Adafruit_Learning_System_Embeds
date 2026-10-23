@@ -73,6 +73,25 @@ The iframe runs at a `null` opaque origin (sandbox without `allow-same-origin`),
 curl -sS -I -H "Origin: null" <url> | grep -i access-control
 ```
 
+## Content Security Policy
+
+The sandbox controls what the embed can do to the host page. It doesn't stop the embed from sending data anywhere (`fetch`, `<img>`, beacons). Every `index.html` must include a CSP meta tag in `<head>`. GitHub Pages can't set response headers, so the meta tag is the only option. Start from deny-all and allow only what the embed needs:
+
+```html
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+```
+
+- Same-repo assets: add `'self'` to the matching directive (`script-src 'self'`, `img-src 'self'`).
+- CDN or remote data: name the exact host (`script-src https://cdn.jsdelivr.net`, `connect-src https://api.example.com`). Don't use wildcards or bare `https:`.
+- Always keep `base-uri 'none'`, `form-action 'none'`, and (if you loosen `default-src`) `object-src 'none'`.
+
+Check the browser console for `Content-Security-Policy` violations after loading the page.
+
+## postMessage
+
+No embed currently talks to the parent page. If one needs to (e.g. auto-resize), the consumer must identify the sender by `event.source === iframe.contentWindow`, never by `event.origin`. Every sandboxed frame reports the same `"null"` origin, so `"null"` can't be allowlisted. The consumer must also check the payload's shape and clamp its values (e.g. a finite height inside a min/max). Document any messages an embed sends in its `README.md`.
+
 ## Allowed inline CSS properties
 
 `display`, `width`, `height`, `max-width`, `min-width`, `aspect-ratio`, `border`, `margin`. Other properties are dropped from the `style` attribute. Use `aspect-ratio` for responsive sizing.
