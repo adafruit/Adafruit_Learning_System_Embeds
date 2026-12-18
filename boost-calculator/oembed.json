@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "type": "rich",
+  "provider_name": "Adafruit",
+  "provider_url": "https://adafruit.github.io/Adafruit_Learning_System_Embeds/",
+  "title": "Boost converter calculator",
+  "html": "<iframe src=\"https://adafruit.github.io/Adafruit_Learning_System_Embeds/boost-calculator/\" style=\"display:block;width:100%;height:clamp(540px, 2100px - 190vw, 860px);border:0;\" loading=\"lazy\" title=\"Boost converter calculator\"></iframe>",
+  "width": 900,
+  "height": 540
+}

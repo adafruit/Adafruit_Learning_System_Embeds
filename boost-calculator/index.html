@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Boost converter calculator</title>
+  <link rel="alternate" type="application/json+oembed"
+        href="https://adafruit.github.io/Adafruit_Learning_System_Embeds/boost-calculator/oembed.json"
+        title="Boost converter calculator">
+  <link rel="stylesheet" href="style.css">
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="currentColor"/>
+        <path d="M5 24h6V12h10v12h6V12h4" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <h1>Boost converter calculator</h1>
+      <button type="button" id="reset">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 2v5h5M2.5 6a6 6 0 1 1 .5 5"/>
+        </svg>
+        Reset
+      </button>
+    </header>
+
+    <div class="columns">
+      <section id="inputs" aria-label="Operating conditions">
+        <label class="wide">Switching frequency
+          <span><input type="number" id="freq" value="31250" min="0" step="any" required>Hz</span>
+        </label>
+        <label>Min. input voltage
+          <span><input type="number" id="vinmin" value="9" min="0" step="any" required>V</span>
+        </label>
+        <label>Max. input voltage
+          <span><input type="number" id="vinmax" value="12" min="0" step="any" required>V</span>
+        </label>
+        <label>Min. output voltage
+          <span><input type="number" id="voutmin" value="30" min="0" step="any" required>V</span>
+        </label>
+        <label>Max. output voltage
+          <span><input type="number" id="voutmax" value="60" min="0" step="any" required>V</span>
+        </label>
+        <label>Output current
+          <span><input type="number" id="iout" value="0.020" min="0" step="any" required>A</span>
+        </label>
+        <label>Max. output ripple
+          <span><input type="number" id="vripple" value="0.1" min="0" step="any" required>V</span>
+        </label>
+        <p class="wide" id="hint" role="status">Change any input to update the estimates.</p>
+      </section>
+
+      <section id="results" aria-label="Calculated estimates" aria-live="polite" aria-atomic="true">
+        <h2>Duty cycle</h2>
+        <div class="trace">Min <strong id="minduty">—</strong>
+          <svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        </div>
+        <div class="trace">Max <strong id="maxduty">—</strong>
+          <svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        </div>
+        <h2>Component estimates</h2>
+        <dl>
+          <dt>Min. inductance</dt><dd id="minL">—</dd>
+          <dt>Peak inductor current</dt><dd id="ipk">—</dd>
+          <dt>Min. capacitance</dt><dd id="cap">—</dd>
+          <dt>Schottky reverse voltage</dt><dd id="vdiode">—</dd>
+          <dt>Schottky peak current</dt><dd id="idiode">—</dd>
+        </dl>
+      </section>
+    </div>
+    <footer>Estimates use an ideal boost converter at all four voltage combinations. Allow extra margin when choosing parts.</footer>
+    <noscript>Enable JavaScript to calculate component values.</noscript>
+  </main>
+</body>
+</html>
